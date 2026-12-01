@@ -359,6 +359,31 @@
   .venue .place { display: inline-block; margin-top: 10px; font-family: "Cinzel", serif; font-size: 12px; font-weight: 700; letter-spacing: .34em; color: var(--gold-3); padding-left: .34em; }
   .venue .place::before, .venue .place::after { content: "✦"; color: var(--gold); font-size: 9px; margin: 0 10px; vertical-align: 2px; }
   .card .btn-row { margin-top: 26px; }
+  .venue-view {
+    position: relative; margin-top: 24px; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden;
+    background: radial-gradient(circle at 50% 40%, #0f4a2f, #04170e);
+    border: 1px solid rgba(212,175,106,.75);
+    box-shadow: 0 0 0 4px rgba(2,12,7,.75), 0 0 0 5px rgba(212,175,106,.3), 0 24px 44px -18px rgba(0,0,0,.85);
+  }
+  .venue-view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .venue-view.live iframe { pointer-events: auto; }
+  .vv-chip {
+    position: absolute; top: 12px; left: 12px; z-index: 2; pointer-events: none;
+    font-family: "Cinzel", serif; font-size: 9.5px; font-weight: 700; letter-spacing: .2em; color: var(--gold-3);
+    padding: 6px 10px; border-radius: 999px; background: rgba(2,12,7,.72); border: 1px solid rgba(212,175,106,.55);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .vv-cover {
+    position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding: 16px;
+    background: linear-gradient(180deg, rgba(2,12,7,0) 45%, rgba(2,12,7,.8));
+  }
+  .vv-cover span {
+    display: inline-flex; align-items: center; gap: 8px; font-family: "Cinzel", serif; font-size: 10.5px; font-weight: 700; letter-spacing: .18em;
+    color: #2b1a05; background: var(--foil); background-size: 200% 100%; padding: 10px 16px; border-radius: 999px;
+    box-shadow: 0 8px 22px -6px rgba(212,175,106,.6);
+  }
+  .vv-cover svg { width: 15px; height: 15px; }
+  .venue-view.live .vv-cover { display: none; }
   .card .btn { padding: 0 10px; font-size: 11px; letter-spacing: .1em; }
   .connector { position: relative; height: 110px; margin: 0 auto; width: 1px; background: linear-gradient(180deg, transparent, var(--gold), transparent); }
   .connector::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; background: var(--gold); transform: translate(-50%,-50%) rotate(45deg); box-shadow: 0 0 14px rgba(212,175,106,.8); }
@@ -707,6 +732,11 @@
               <p class="v">Dolphin Club</p>
               <span class="place">NANDGAON</span>
             </div>
+            <div class="venue-view" id="venueView">
+              <span class="vv-chip">360° VENUE VIEW</span>
+              <iframe title="Dolphin Club, Nandgaon – street view" src="https://www.google.com/maps/embed?pb=!4v1796155191897!6m8!1m7!1sHDO422_UWa2wC_zBzzpDrw!2m2!1d20.30618995508881!2d74.65570777442316!3f257.08284648327003!4f-8.097878822734344!5f0.7820865974627469" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <button class="vv-cover" aria-label="Explore the venue in 360 degrees"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>TAP TO EXPLORE</span></button>
+            </div>
             <div class="btn-row">
               <a class="btn btn-gold" target="_blank" rel="noopener" href="https://maps.app.goo.gl/gLoWyebcQ49vN66A6">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zm0-9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Directions</a>
@@ -965,6 +995,11 @@ document.querySelectorAll("[data-cal]").forEach(b => b.addEventListener("click",
     open(u.toString(), "_blank", "noopener");
   }
 }));
+
+/* ---------- 360° venue view: interactive only after a tap, so it never traps scrolling ---------- */
+const vv = $("#venueView");
+vv.querySelector(".vv-cover").addEventListener("click", () => vv.classList.add("live"));
+new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) vv.classList.toggle("live", false); })).observe(vv);
 
 /* ---------- Share ---------- */
 async function share() {
