@@ -1,14 +1,15 @@
 # Nikah Invitation: Urooj & Fiza 🤍
 
-Animated digital wedding invitation (single `index.html`, no build step).
+Royal, mobile-first digital wedding invitation (single `index.html`, no build step).
+Live: https://urooj-weds-fiza.vercel.app
 
 ## Features
-- Tap-to-open emerald doors with a gold seal and falling jasmine petals
-- Bismillah, Qur'an 30:21 with translation, and the dua for newlyweds
-- Live countdown to the Nikah
-- Nikah & Walima cards with Google Maps directions and Save the Date (Google Calendar / .ics on iPhone)
-- Personalised link for each guest: `index.html?to=Sharma+Uncle`
-- Share button and download of the original printed card
+- Palace-gate intro with a rotating gold seal, light seam and gold burst on open
+- Night-palace hero: Mughal arch frame, starry sky, rising lanterns, palace reflected in water, handwritten-style name reveal
+- Qur'an 30:21, the couple with their families, Nikah & Walima cards, and the dua for newlyweds
+- Google Maps directions and Save the Date (Google Calendar / .ics on iPhone)
+- App-style bottom dock for navigation and sharing
+- Personalised link for each guest: `?to=Sharma+Uncle`
 
 ## Customise
 - **Music (optional):** add a file at `assets/music.mp3`. A music button appears automatically.
