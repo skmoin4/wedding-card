@@ -272,25 +272,6 @@
   .dua .ar { font-family: "Amiri", serif; font-size: clamp(20px, 5.4vw, 25px); color: var(--emerald); line-height: 1.9; direction: rtl; }
   .dua .tr { font-style: italic; font-size: 16px; color: var(--ink-soft); margin-top: 8px; line-height: 1.45; }
 
-  /* RSVP */
-  .rsvp { margin-top: 36px; }
-  .section-title { font-family: "Great Vibes", cursive; font-size: 46px; color: var(--emerald); line-height: 1.1; }
-  .section-sub { font-size: 16px; color: var(--ink-soft); font-style: italic; margin-bottom: 14px; }
-  .rsvp form { display: flex; flex-direction: column; gap: 12px; max-width: 360px; margin: 0 auto; text-align: left; }
-  .rsvp label { font-weight: 700; font-size: 15px; color: var(--ink); }
-  .rsvp input, .rsvp select, .rsvp textarea {
-    width: 100%; margin-top: 4px; padding: 11px 14px; font: 600 17px "Cormorant Garamond", serif; color: var(--ink);
-    background: rgba(255,255,255,.8); border: 1.5px solid rgba(201,162,74,.8); border-radius: 12px; outline: none;
-  }
-  .rsvp input:focus, .rsvp select:focus, .rsvp textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(15,77,46,.12); }
-  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
-  .choice input { display: none; }
-  .choice label {
-    text-align: center; padding: 10px; border-radius: 12px; border: 1.5px solid rgba(201,162,74,.8);
-    background: rgba(255,255,255,.7); cursor: pointer; font-size: 16px; transition: all .2s ease;
-  }
-  .choice input:checked + label { background: var(--emerald); color: var(--gold-light); border-color: var(--emerald); }
-  .rsvp .btn { justify-content: center; font-size: 18px; padding: 12px; }
 
   /* Footer */
   .invited { margin-top: 40px; }
@@ -533,35 +514,6 @@
       <p class="tr">“May Allah bless you both, shower His blessings upon you, and unite you in goodness.”</p>
     </section>
 
-    <!-- RSVP -->
-    <section class="rsvp reveal">
-      <h3 class="section-title">Kindly Respond</h3>
-      <p class="section-sub">Your presence &amp; duas will make our happiness complete</p>
-      <form id="rsvpForm">
-        <label>Your Name
-          <input id="rName" required placeholder="e.g. Ahmed Khan &amp; Family" autocomplete="name">
-        </label>
-        <div>
-          <label>Will you attend?</label>
-          <div class="choice">
-            <input type="radio" name="attend" id="aYes" value="yes" checked><label for="aYes">Insha’Allah, Yes 🤍</label>
-            <input type="radio" name="attend" id="aNo" value="no"><label for="aNo">Sorry, can’t 🙏</label>
-          </div>
-        </div>
-        <label>Number of Guests
-          <select id="rCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
-        </label>
-        <label>Attending
-          <select id="rEvent"><option>Nikah &amp; Walima both</option><option>Nikah only</option><option>Walima only</option></select>
-        </label>
-        <label>Duas for the couple (optional)
-          <textarea id="rMsg" rows="2" placeholder="Mubarak ho! ..."></textarea>
-        </label>
-        <button class="btn solid" type="submit">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-          Send RSVP on WhatsApp</button>
-      </form>
-    </section>
 
     <!-- Footer -->
     <section class="invited reveal">
@@ -609,10 +561,6 @@
 <p class="credit">Made with love for Urooj &amp; Fiza 🤍</p>
 
 <script>
-/* ================== CONFIG ==================
-   RSVP_WHATSAPP: number that receives RSVPs, country code ke saath, bina + ke.
-   Example: "919876543210". Khaali chhodo to WhatsApp contact chunne dega. */
-const RSVP_WHATSAPP = "";
 const NIKAH_AT = new Date("2027-01-09T11:30:00+05:30");
 
 const EVENTS = {
@@ -637,7 +585,6 @@ if (guest) {
   const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("introGuest").innerHTML = `Dear<strong>${esc(guest)}</strong>`;
   document.getElementById("leadLine").textContent = `Dear ${guest}, you are cordially invited to the`;
-  document.getElementById("rName").value = guest;
 }
 
 /* ---------- Toast ---------- */
@@ -750,22 +697,6 @@ document.querySelectorAll("[data-cal]").forEach(b => b.addEventListener("click",
     open(u.toString(), "_blank", "noopener");
   }
 }));
-
-/* ---------- RSVP via WhatsApp ---------- */
-document.getElementById("rsvpForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const name = $("rName").value.trim();
-  const yes = document.querySelector('input[name="attend"]:checked').value === "yes";
-  const msg = $("rMsg").value.trim();
-  let text = `Assalamu Alaikum 🤍\n*RSVP – Nikah of Urooj & Fiza*\n\nName: ${name}\n`;
-  text += yes
-    ? `Attending: Insha'Allah, Yes ✅\nGuests: ${$("rCount").value}\nEvents: ${$("rEvent").value}\n`
-    : `Attending: Sorry, can't make it 🙏\n`;
-  if (msg) text += `\nDuas: ${msg}\n`;
-  const url = `https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(text)}`;
-  open(url, "_blank", "noopener");
-  toast(yes ? "JazakAllah Khair! Dekhte hain aapko 🤍" : "JazakAllah for your duas 🤍");
-});
 
 /* ---------- Share ---------- */
 document.getElementById("shareBtn").addEventListener("click", async () => {
